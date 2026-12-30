@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-sage: #A9AD8B;
+  --bg-sand: #E9DFD0;
+  --bg-cream: #F5F0E8;
+  --bg-cream-secondary: #E9DFD0;
+  --bg-roasted: #6F422D;
+  --espresso: #211711;
+  --coffee-brown: #6F422D;
+  --caramel: #B47B4D;
+  --ink: #241B16;
+}
+
+html {
+  background-color: #F5F0E8;
+  color: #241B16;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #F5F0E8;
+  color: #241B16;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #211711;
+  color: #F5F0E8;
+}
+
+/* Editorial Fraunces typography defaults */
+.font-editorial {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-variation-settings: "opsz" 72, "SOFT" 30;
+}
+
+/* Subtle horizontal scrollbar hiding for curated tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid #B47B4D;
+  outline-offset: 2px;
+}
+
+/* Prevent iOS Safari auto-zoom on form controls */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
